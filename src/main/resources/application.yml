@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: password-rotation-orchestrator
+
+apps:
+  applications:
+    CTS:
+      env:
+        - name: UAT
+          services:
+            inward-app:
+              - type: windows
+                ip: 10.10.1.1
+                agentApiPath: http://localhost:8080/agent/rotate
+
+              - type: windows
+                ip: 10.10.1.2
+                agentApiPath: http://localhost:8080/agent/rotate
+
+            ocr:
+              - type: linux
+                ip: 10.20.30.40
+                agentApiPath: http://localhost:8080/agent/rotate
